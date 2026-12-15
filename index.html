@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Financial Fraud Detection System</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+}
+
+header {
+    background: #111c30;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 1px solid #29374d;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    color: #a7b5c9;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.tab {
+    flex: 1;
+    background: #26354b;
+    color: white;
+}
+
+.tab.active {
+    background: #0284c7;
+}
+
+.card {
+    background: #152238;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #30415b;
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+label {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #43536c;
+    background: #0b1220;
+    color: white;
+}
+
+.predict {
+    width: 100%;
+    background: #0284c7;
+    color: white;
+    margin-top: 22px;
+}
+
+.predict:disabled {
+    opacity: 0.5;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: #0b1220;
+    border-radius: 10px;
+    border: 1px solid #43536c;
+}
+
+.note {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FINANCIAL FRAUD DETECTION</h1>
+    <p>Machine Learning Based Transaction Analysis</p>
+</header>
+
+<div class="container">
+
+    <div class="tabs">
+        <button class="tab active"
+        onclick="showTab('upi',this)">UPI Detection</button>
+
+        <button class="tab"
+        onclick="showTab('credit',this)">Credit Card Detection</button>
+    </div>
+
+    <div class="card">
+
+        <section id="upi">
+
+            <h2>UPI Fraud Detection</h2>
+
+            <p>Enter sample UPI transaction details.</p>
+
+            <form id="upiForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Transaction Amount</label>
+                        <input type="number" name="amount"
+                        min="0" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Transaction Hour (0-23)</label>
+                        <input type="number" name="hour"
+                        min="0" max="23" required>
+                    </div>
+
+                    <div>
+                        <label>Transactions in 24 hours</label>
+                        <input type="number" name="transactions_24h"
+                        min="0" required>
+                    </div>
+
+                    <div>
+                        <label>New Device</label>
+                        <select name="new_device">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Location Mismatch</label>
+                        <select name="location_mismatch">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Payment Method</label>
+                        <select name="payment_method">
+                            <option value="UPI">UPI</option>
+                            <option value="IMPS">IMPS</option>
+                            <option value="NEFT">NEFT</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Transaction Status</label>
+                        <select name="status">
+                            <option value="SUCCESS">SUCCESS</option>
+                            <option value="FAILED">FAILED</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="predict" type="submit">
+                    Analyze UPI Transaction
+                </button>
+
+            </form>
+
+            <div id="upiResult" class="result"></div>
+
+        </section>
+
+
+        <section id="credit" class="hidden">
+
+            <h2>Credit Card Fraud Detection</h2>
+
+            <p>Enter the 30 numerical features of a sample
+            credit card transaction.</p>
+
+            <form id="creditForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Transaction Time</label>
+                        <input type="number" name="Time"
+                        step="any" required>
+                    </div>
+
+                    <div>
+                        <label>Transaction Amount</label>
+                        <input type="number" name="Amount"
+                        min="0" step="any" required>
+                    </div>
+
+                    <div id="vFeatures" style="grid-column:1/-1">
+                    </div>
+
+                </div>
+
+                <button class="predict" type="submit">
+                    Analyze Credit Card Transaction
+                </button>
+
+            </form>
+
+            <div id="creditResult" class="result"></div>
+
+        </section>
+
+        <p class="note">
+            Academic demonstration only. Predictions are
+            model outputs, not confirmed banking decisions.
+            Do not enter real card details, PINs, CVVs,
+            passwords or UPI credentials.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// Create V1 to V28 input fields
+
+const vContainer = document.getElementById("vFeatures");
+
+let vHTML = '<div class="form-grid">';
+
+for(let i=1; i<=28; i++) {
+
+    vHTML += `
+    <div>
+        <label>V${i}</label>
+        <input type="number" step="any"
+        name="V${i}" required>
+    </div>`;
+}
+
+vHTML += '</div>';
+
+vContainer.innerHTML = vHTML;
+
+
+// Switch tabs
+
+function showTab(tab,button) {
+
+    document.getElementById("upi").classList.add("hidden");
+    document.getElementById("credit").classList.add("hidden");
+
+    document.getElementById(tab).classList.remove("hidden");
+
+    document.querySelectorAll(".tab").forEach(
+        b => b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+}
+
+
+// Display prediction
+
+function showResult(element,data) {
+
+    element.style.display = "block";
+
+    if(data.error) {
+        element.innerHTML = "Error: " + data.error;
+        return;
+    }
+
+    element.innerHTML = `
+        <h3>${data.result}</h3>
+        <p>Fraud probability: ${data.fraud_probability}%</p>
+        <p>Prediction: ${data.prediction}</p>
+    `;
+}
+
+
+// UPI API
+
+document.getElementById("upiForm").addEventListener(
+    "submit", async function(e) {
+
+    e.preventDefault();
+
+    const button = this.querySelector("button");
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+
+    const data = Object.fromEntries(
+        new FormData(this).entries()
+    );
+
+    ["amount", "hour", "transactions_24h",
+     "new_device", "location_mismatch"].forEach(
+        key => data[key] = Number(data[key])
+    );
+
+    try {
+
+        const response = await fetch(
+            "/predict/upi",
+            {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify(data)
+            }
+        );
+
+        const result = await response.json();
+
+        showResult(
+            document.getElementById("upiResult"),
+            result
+        );
+
+    } catch(error) {
+
+        showResult(
+            document.getElementById("upiResult"),
+            {error:"Backend connection failed"}
+        );
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Analyze UPI Transaction";
+    }
+
+});
+
+
+// CREDIT CARD API
+
+document.getElementById("creditForm").addEventListener(
+    "submit", async function(e) {
+
+    e.preventDefault();
+
+    const button = this.querySelector("button");
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+
+    const data = Object.fromEntries(
+        new FormData(this).entries()
+    );
+
+    Object.keys(data).forEach(
+        key => data[key] = Number(data[key])
+    );
+
+    try {
+
+        const response = await fetch(
+            "/predict/credit-card",
+            {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify(data)
+            }
+        );
+
+        const result = await response.json();
+
+        showResult(
+            document.getElementById("creditResult"),
+            result
+        );
+
+    } catch(error) {
+
+        showResult(
+            document.getElementById("creditResult"),
+            {error:"Backend connection failed"}
+        );
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Analyze Credit Card Transaction";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
